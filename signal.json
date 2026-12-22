@@ -1,5 +1,5 @@
 {
   "status": "DATA UNAVAILABLE",
-  "error": "Missing or stale candles",
-  "timestamp": "2026-12-22T04:07:10.999470+00:00"
+  "error": "Insufficient contiguous 3600s candles: 58",
+  "timestamp": "2026-12-22T04:15:31.730973+00:00"
 }
