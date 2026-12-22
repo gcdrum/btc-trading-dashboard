@@ -6,8 +6,16 @@ def candles(g):
     req=urllib.request.Request(url,headers={"User-Agent":"BTC-paper-dashboard/1"})
     with urllib.request.urlopen(req,timeout=25) as r:
         a=sorted((x for x in json.load(r) if x[0]+g<=time.time()),key=lambda x:x[0])
-    if len(a)<201 or time.time()-a[-1][0]>2.5*g or any(y[0]-x[0]!=g for x,y in zip(a,a[1:])):
-        raise ValueError("Missing or stale candles")
+    if not a or time.time()-a[-1][0]>2.5*g:
+        raise ValueError(f"Stale {g}s candles; count={len(a)}")
+    # Keep only the contiguous recent suffix; never fabricate candles.
+    tail=[a[-1]]
+    for x in reversed(a[:-1]):
+        if tail[-1][0]-x[0]!=g: break
+        tail.append(x)
+    a=list(reversed(tail))
+    if len(a)<60:
+        raise ValueError(f"Insufficient contiguous {g}s candles: {len(a)}")
     return a
 
 def ema(a,n):
@@ -20,7 +28,7 @@ def stats(a):
     ds=[y-x for x,y in zip(c,c[1:])][-14:]
     gain=sum(max(d,0) for d in ds); loss=sum(max(-d,0) for d in ds)
     atr=sum(max(y[2]-y[1],abs(y[2]-x[4]),abs(y[1]-x[4])) for x,y in list(zip(a,a[1:]))[-14:])/14
-    return {"ema20":ema(c,20),"ema50":ema(c,50),"ema100":ema(c,100),"ema200":ema(c,200),"rsi_simple":100-100/(1+gain/loss) if loss else (100 if gain else 50),"atr":atr,"macd":ema(c,12)-ema(c,26)}
+    return {"ema20":ema(c,20),"ema50":ema(c,50),"ema100":ema(c,100) if len(c)>=100 else None,"ema200":ema(c,200) if len(c)>=200 else None,"rsi_simple":100-100/(1+gain/loss) if loss else (100 if gain else 50),"atr":atr,"macd":ema(c,12)-ema(c,26)}
 
 def analyze():
     a,h,f=[candles(g) for g in (900,3600,21600)]
