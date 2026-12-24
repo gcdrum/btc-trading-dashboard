@@ -1,48 +1,48 @@
 {
   "status": "WAIT",
   "source": "Coinbase Exchange public closed candles",
-  "candle_time": "2026-12-23T22:00:00+00:00",
-  "last_close": 46909,
-  "resistance": 47313.04,
+  "candle_time": "2026-12-24T02:45:00+00:00",
+  "last_close": 47124.95,
+  "resistance": 47222.8,
   "checks": {
     "hourly_uptrend": true,
-    "rsi": false,
+    "rsi": true,
     "breakout": false,
-    "volume": false,
+    "volume": true,
     "retest": false,
     "stop_distance": true,
     "target_room": false
   },
   "indicators": {
     "15m": {
-      "candle_count": 349,
-      "ema20": 46944.99517691461,
-      "ema50": 46939.13205941416,
-      "ema100": 46811.14015497504,
-      "ema200": 46506.64275718602,
-      "rsi_simple": 49.94106733602522,
-      "atr": 162.58499999999964,
-      "macd": 20.69843602943729
+      "candle_count": 350,
+      "ema20": 47048.87531277203,
+      "ema50": 47002.71444527988,
+      "ema100": 46888.69355552781,
+      "ema200": 46600.64256096491,
+      "rsi_simple": 54.622040308792336,
+      "atr": 149.09857142857123,
+      "macd": 38.99973636944196
     },
     "1h": {
-      "candle_count": 100,
-      "ema20": 46884.87961115962,
-      "ema50": 46529.261914809904,
-      "ema100": 46379.142701128294,
+      "candle_count": 104,
+      "ema20": 46925.41110435432,
+      "ema50": 46599.8788398361,
+      "ema100": 46427.37900789779,
       "ema200": null,
-      "rsi_simple": 37.633002468357766,
-      "atr": 387.3149999999987,
-      "macd": 135.09188130890834
+      "rsi_simple": 46.531221522136434,
+      "atr": 391.50285714285565,
+      "macd": 114.79663084066124
     },
     "6h": {
       "candle_count": 349,
-      "ema20": 46142.70431533136,
-      "ema50": 46732.56829114355,
-      "ema100": 49828.54086162592,
-      "ema200": 56656.79208387363,
-      "rsi_simple": 52.98766348205172,
-      "atr": 1274.3457142857146,
-      "macd": 176.35105293592642
+      "ema20": 46224.62295196646,
+      "ema50": 46743.167489522995,
+      "ema100": 49772.49580136915,
+      "ema200": 56557.755855114985,
+      "rsi_simple": 53.51316363579188,
+      "atr": 1280.8764285714283,
+      "macd": 219.12730823994207
     }
   },
   "cost_assumptions": {
@@ -50,5 +50,5 @@
     "financing_usd": 10
   },
   "limitations": "6h used instead of 4h; RSI is simple rather than Wilder; no order book, funding or backtest yet. No execution.",
-  "timestamp": "2026-12-23T22:14:31.327732+00:00"
+  "timestamp": "2026-12-24T02:46:15.677152+00:00"
 }
