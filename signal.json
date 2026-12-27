@@ -1,14 +1,14 @@
 {
   "status": "WAIT",
   "source": "Coinbase Exchange public closed candles",
-  "candle_time": "2026-12-27T20:00:00+00:00",
-  "last_close": 50165.82,
-  "resistance": 50352.34,
+  "candle_time": "2026-12-27T23:45:00+00:00",
+  "last_close": 49154.99,
+  "resistance": 50296.82,
   "checks": {
-    "hourly_uptrend": true,
+    "hourly_uptrend": false,
     "rsi": false,
     "breakout": false,
-    "volume": false,
+    "volume": true,
     "retest": false,
     "stop_distance": true,
     "target_room": false
@@ -16,23 +16,23 @@
   "indicators": {
     "15m": {
       "candle_count": 349,
-      "ema20": 50028.09161831122,
-      "ema50": 49843.465621762436,
-      "ema100": 49669.51992222066,
-      "ema200": 49461.447485986486,
-      "rsi_simple": 72.7158717376673,
-      "atr": 137.56785714285692,
-      "macd": 110.0759732156148
+      "ema20": 49620.65009474619,
+      "ema50": 49722.839807978235,
+      "ema100": 49652.4449966023,
+      "ema200": 49506.08333803363,
+      "rsi_simple": 31.219266433219943,
+      "atr": 295.82285714285587,
+      "macd": -188.16494520338892
     },
     "1h": {
-      "candle_count": 194,
-      "ema20": 49739.649282443075,
-      "ema50": 49458.37051659847,
-      "ema100": 48928.59984352712,
+      "candle_count": 197,
+      "ema20": 49710.713740230756,
+      "ema50": 49477.97739050059,
+      "ema100": 48969.61984846614,
       "ema200": null,
-      "rsi_simple": 73.17958045349835,
-      "atr": 344.9992857142856,
-      "macd": 201.61408289742394
+      "rsi_simple": 45.67972110207278,
+      "atr": 397.6449999999999,
+      "macd": 111.91463498048688
     },
     "6h": {
       "candle_count": 349,
@@ -50,5 +50,5 @@
     "financing_usd": 10
   },
   "limitations": "6h used instead of 4h; RSI is simple rather than Wilder; no order book, funding or backtest yet. No execution.",
-  "timestamp": "2026-12-27T20:11:24.810290+00:00"
+  "timestamp": "2026-12-27T23:59:44.562069+00:00"
 }
